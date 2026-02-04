@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMatrix - Premium Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d2043;
+            --secondary: #1976d2;
+            --accent: #00c9ff;
+            --gradient-1: linear-gradient(135deg, #0d2043 0%, #1976d2 100%);
+            --gradient-2: linear-gradient(135deg, #1976d2 0%, #00c9ff 100%);
+            --gradient-3: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Premium Header */
+        .premium-header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        .premium-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .premium-header h1::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-2);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .premium-tag {
+            display: inline-block;
+            background: var(--gradient-2);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Premium Services Section */
+        .premium-services {
+            padding: 60px 0 100px;
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        /* Premium Card */
+        .service-card-premium {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .service-card-premium:hover {
+            transform: translateY(-20px) rotateX(5deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-2);
+            transform: scaleX(0);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: left;
+        }
+
+        .service-card-premium:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon-premium {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-icon-premium i {
+            font-size: 48px;
+            color: white;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card-premium:hover .card-icon-premium i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .card-icon-premium::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card-premium:hover .card-icon-premium::after {
+            transform: scale(1.5);
+        }
+
+        .card-content-premium {
+            padding: 40px;
+            position: relative;
+        }
+
+        .service-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--gradient-3);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .card-content-premium h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .card-content-premium h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .service-card-premium:hover .card-content-premium h3::after {
+            width: 80px;
+        }
+
+        .card-content-premium p {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #475569;
+            transition: color 0.3s ease;
+        }
+
+        .features-list li:hover {
+            color: var(--secondary);
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .premium-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(13, 32, 67, 0.2);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(13, 32, 67, 0.3);
+            gap: 15px;
+        }
+
+        .premium-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .premium-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--gradient-1);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+        }
+
+        .stats-section::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .stat-item {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        .cta-premium {
+            text-align: center;
+            padding: 80px 0;
+            background: white;
+            border-radius: 30px;
+            margin-top: 60px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-premium::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: var(--gradient-2);
+            top: 0;
+            left: 0;
+        }
+
+        .cta-premium h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .cta-premium p {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 15px 30px rgba(13, 32, 67, 0.3);
+        }
+
+        .cta-btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(13, 32, 67, 0.4);
+        }
+
+        .cta-btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .premium-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .card-content-premium {
+                padding: 30px;
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.8rem;
+            }
+            
+            .cta-premium h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .premium-header h1 {
+                font-size: 2rem;
+            }
+            
+            .card-content-premium h3 {
+                font-size: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="container">
+        <!-- Premium Header -->
+        <div class="premium-header">
+            <div class="premium-tag animate__animated animate__pulse">
+                <i class="fas fa-crown"></i> PREMIUM SERVICES
+            </div>
+            <h1 class="animate-on-scroll">Elevate Your Business with Our <span style="color: var(--secondary);">Premium</span> Solutions</h1>
+            <p style="color: #64748b; max-width: 800px; margin: 30px auto 0; font-size: 1.2rem;" class="animate-on-scroll">
+                We deliver cutting-edge digital solutions with exceptional quality, innovative technology, and dedicated support to transform your business.
+            </p>
+        </div>
+
+        <!-- Premium Services Grid -->
+        <section class="premium-services">
+            <div class="services-grid">
+                <!-- Web Development -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="service-badge">MOST POPULAR</div>
+                    <div class="card-content-premium">
+                        <h3>Enterprise Web Development</h3>
+                        <p>Build scalable, high-performance web applications with modern frameworks and architectures. Our solutions are optimized for speed, security, and user experience.</p>
+                        
+                        <ul class="features-list">
+                            <li>React.js & Vue.js Development</li>
+                            <li>Progressive Web Apps (PWA)</li>
+                            <li>Real-time Applications</li>
+                            <li>E-commerce Solutions</li>
+                            <li>API Integration & Development</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Explore Service
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AI & ML -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="service-badge" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">AI POWERED</div>
+                    <div class="card-content-premium">
+                        <h3>AI & Machine Learning</h3>
+                        <p>Leverage artificial intelligence to automate processes, gain insights, and make data-driven decisions. Our AI solutions transform your business operations.</p>
+                        
+                        <ul class="features-list">
+                            <li>Predictive Analytics</li>
+                            <li>Natural Language Processing</li>
+                            <li>Computer Vision Solutions</li>
+                            <li>Custom ML Models</li>
+                            <li>AI-powered Automation</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Discover AI Solutions
+                            <i class="fas fa-robot"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cloud Solutions -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="service-badge">CLOUD NATIVE</div>
+                    <div class="card-content-premium">
+                        <h3>Cloud Infrastructure</h3>
+                        <p>Migrate, optimize, and manage your cloud infrastructure with our expert solutions. We ensure scalability, security, and cost-efficiency in the cloud.</p>
+                        
+                        <ul class="features-list">
+                            <li>AWS/Azure/GCP Migration</li>
+                            <li>Containerization (Docker/K8s)</li>
+                            <li>Serverless Architecture</li>
+                            <li>Cloud Security & Compliance</li>
+                            <li>24/7 Monitoring & Support</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Cloud Strategy
+                            <i class="fas fa-server"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cybersecurity -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="service-badge">ENTERPRISE GRADE</div>
+                    <div class="card-content-premium">
+                        <h3>Cybersecurity Solutions</h3>
+                        <p>Protect your digital assets with comprehensive security solutions. We implement multi-layered security protocols to safeguard your business.</p>
+                        
+                        <ul class="features-list">
+                            <li>Penetration Testing</li>
+                            <li>Security Audits & Compliance</li>
+                            <li>Threat Detection & Response</li>
+                            <li>Data Encryption & Protection</li>
+                            <li>Security Training & Awareness</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Secure Your Business
+                            <i class="fas fa-lock"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Digital Transformation -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="service-badge" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">TRANSFORMATION</div>
+                    <div class="card-content-premium">
+                        <h3>Digital Transformation</h3>
+                        <p>Guide your business through digital transformation with our strategic consulting and implementation services. Modernize your operations and processes.</p>
+                        
+                        <ul class="features-list">
+                            <li>Digital Strategy Consulting</li>
+                            <li>Process Automation</li>
+                            <li>Legacy System Modernization</li>
+                            <li>Digital Workplace Solutions</li>
+                            <li>Change Management</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Start Transformation
+                            <i class="fas fa-chart-line"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Development -->
+                <div class="service-card-premium animate-on-scroll">
+                    <div class="card-icon-premium">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="service-badge">NATIVE APPS</div>
+                    <div class="card-content-premium">
+                        <h3>Mobile App Development</h3>
+                        <p>Create powerful mobile experiences with native and cross-platform apps. Our mobile solutions engage users and drive business growth.</p>
+                        
+                        <ul class="features-list">
+                            <li>iOS & Android Native Apps</li>
+                            <li>React Native & Flutter</li>
+                            <li>Mobile App UI/UX Design</li>
+                            <li>App Store Optimization</li>
+                            <li>Push Notification Systems</li>
+                        </ul>
+                        
+                        <a href="#" class="premium-btn">
+                            Build Your App
+                            <i class="fas fa-rocket"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <div class="stats-section animate-on-scroll">
+            <div class="stat-item">
+                <div class="stat-number" data-count="250">0</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="98">0</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="50">0</div>
+                <div class="stat-label">Expert Team</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="5">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+        </div>
+
+        <!-- Premium CTA -->
+        <div class="cta-premium animate-on-scroll">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Join 500+ satisfied clients who have accelerated their growth with our premium digital solutions. Let's build something amazing together.</p>
+            
+            <div class="cta-btn-group">
+                <a href="#" class="cta-btn cta-btn-primary">
+                    <i class="fas fa-calendar-check"></i> Schedule Consultation
+                </a>
+                <a href="#" class="cta-btn cta-btn-secondary">
+                    <i class="fas fa-file-alt"></i> Download Brochure
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Counter animation for stats
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Initialize counter when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Card hover effects
+        document.querySelectorAll('.service-card-premium').forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.premium-btn, .cta-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
