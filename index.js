@@ -24,4 +24,11 @@ function openPage(){
     window.location.href = "visit.html";
 }
 <button onclick="openpage()">Get Started</button>
+// Make sure you have this static file serving:
+app.use(express.static('public'));
 
+// And proper route handling:
+app.post('/submit', (req, res) => {
+  // Handle form submission
+  res.redirect('/success.html'); // Redirect to a success page
+});

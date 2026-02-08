@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - MindMatrix Premium</title>
+    <title>MindMatrix - Register & Login</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
@@ -118,8 +118,8 @@
             width: 100%;
         }
 
-        /* Login Container */
-        .login-container {
+        /* Auth Container */
+        .auth-container {
             flex: 1;
             display: flex;
             align-items: center;
@@ -129,7 +129,7 @@
             overflow: hidden;
         }
 
-        .login-container::before {
+        .auth-container::before {
             content: '';
             position: absolute;
             width: 400px;
@@ -141,7 +141,7 @@
             right: -200px;
         }
 
-        .login-container::after {
+        .auth-container::after {
             content: '';
             position: absolute;
             width: 300px;
@@ -153,13 +153,13 @@
             left: -150px;
         }
 
-        /* Login Card */
-        .login-card {
+        /* Auth Card */
+        .auth-card {
             background: white;
             border-radius: 25px;
             box-shadow: var(--shadow);
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             padding: 60px 50px;
             position: relative;
             z-index: 2;
@@ -167,12 +167,12 @@
             transition: var(--transition);
         }
 
-        .login-card:hover {
+        .auth-card:hover {
             box-shadow: var(--shadow-hover);
             transform: translateY(-5px);
         }
 
-        .login-card::before {
+        .auth-card::before {
             content: '';
             position: absolute;
             top: 0;
@@ -182,12 +182,53 @@
             background: var(--gradient-2);
         }
 
-        .login-header {
+        /* Toggle between Login/Register */
+        .auth-toggle {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #64748b;
+            border-radius: 12px;
+            transition: var(--transition);
+            z-index: 1;
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+        }
+
+        .auth-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: calc(50% - 5px);
+            height: calc(100% - 10px);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Auth Header */
+        .auth-header {
             text-align: center;
             margin-bottom: 40px;
         }
 
-        .login-icon {
+        .auth-icon {
             width: 80px;
             height: 80px;
             background: var(--gradient-2);
@@ -206,7 +247,7 @@
             50% { transform: translateY(-10px); }
         }
 
-        .login-header h2 {
+        .auth-header h2 {
             font-size: 2.2rem;
             font-weight: 800;
             background: var(--gradient-1);
@@ -216,7 +257,7 @@
             margin-bottom: 10px;
         }
 
-        .login-header p {
+        .auth-header p {
             color: #64748b;
             font-size: 1.1rem;
         }
@@ -283,6 +324,30 @@
             display: none;
         }
 
+        /* Password Strength Indicator */
+        .password-strength {
+            margin-top: 10px;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 5px;
+            text-align: right;
+        }
+
         /* Password Toggle */
         .password-toggle {
             position: absolute;
@@ -301,7 +366,7 @@
             color: var(--secondary);
         }
 
-        /* Remember Me & Forgot Password */
+        /* Form Options */
         .form-options {
             display: flex;
             justify-content: space-between;
@@ -430,7 +495,7 @@
         }
 
         /* Social Login */
-        .social-login {
+        .social-auth {
             display: flex;
             gap: 15px;
             margin-bottom: 30px;
@@ -458,22 +523,23 @@
             transform: translateY(-2px);
         }
 
-        /* Register Link */
-        .register-link {
+        /* Switch Form Text */
+        .switch-form {
             text-align: center;
             margin-top: 25px;
             color: #64748b;
             font-size: 0.95rem;
         }
 
-        .register-link a {
+        .switch-form a {
             color: var(--secondary);
             text-decoration: none;
             font-weight: 600;
             transition: var(--transition);
+            cursor: pointer;
         }
 
-        .register-link a:hover {
+        .switch-form a:hover {
             color: var(--accent);
             text-decoration: underline;
         }
@@ -575,21 +641,43 @@
             font-size: 0.9rem;
         }
 
+        /* Form Slide Animation */
+        .form-container {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .form-slide {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .login-form {
+            transform: translateX(0);
+        }
+
+        .register-form {
+            transform: translateX(100%);
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .navbar-premium {
                 padding: 20px 30px;
             }
             
-            .login-card {
+            .auth-card {
                 padding: 40px 30px;
+                max-width: 90%;
             }
             
-            .login-header h2 {
+            .auth-header h2 {
                 font-size: 1.8rem;
             }
             
-            .social-login {
+            .social-auth {
                 flex-direction: column;
             }
         }
@@ -603,7 +691,7 @@
                 gap: 15px;
             }
             
-            .login-card {
+            .auth-card {
                 padding: 30px 20px;
             }
             
@@ -636,76 +724,196 @@
         </div>
     </header>
 
-    <!-- Login Container -->
-    <section class="login-container">
-        <div class="login-card animate__animated animate__fadeIn">
-            <div class="login-header">
-                <div class="login-icon">
-                    <i class="fas fa-lock"></i>
+    <!-- Auth Container -->
+    <section class="auth-container">
+        <div class="auth-card animate__animated animate__fadeIn">
+            <!-- Toggle between Login/Register -->
+            <div class="auth-toggle">
+                <div class="auth-indicator" id="authIndicator"></div>
+                <div class="auth-tab active" id="loginTab" onclick="showLoginForm()">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
                 </div>
-                <h2>Welcome Back</h2>
-                <p>Sign in to access your MindMatrix dashboard</p>
+                <div class="auth-tab" id="registerTab" onclick="showRegisterForm()">
+                    <i class="fas fa-user-plus"></i> Register
+                </div>
             </div>
 
-            <!-- Status Message -->
-            <div class="status-message" id="statusMessage"></div>
-
-            <!-- Login Form -->
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <div class="input-with-icon">
-                        <i class="fas fa-envelope"></i>
-                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+            <!-- Form Container -->
+            <div class="form-container">
+                <!-- Login Form -->
+                <div class="form-slide login-form" id="loginForm">
+                    <div class="auth-header">
+                        <div class="auth-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access your MindMatrix dashboard</p>
                     </div>
-                    <div class="error-message" id="emailError">Please enter a valid email address</div>
-                </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <div class="input-with-icon">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
-                        <button type="button" class="password-toggle" id="passwordToggle">
-                            <i class="fas fa-eye"></i>
+                    <!-- Status Message -->
+                    <div class="status-message" id="loginStatus"></div>
+
+                    <!-- Login Form -->
+                    <form id="loginFormFields">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="loginPasswordError">Password is required</div>
+                        </div>
+
+                        <div class="form-options">
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <label for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link" id="forgotPassword">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="loginSubmitBtn">
+                            <span class="loading-spinner"></span>
+                            <span class="btn-text">Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
                         </button>
+
+                        <div class="divider">
+                            <span>Or continue with</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="social-btn" id="googleLogin">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn" id="githubLogin">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </button>
+                        </div>
+
+                        <div class="switch-form">
+                            Don't have an account? <a id="switchToRegister">Create account</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-slide register-form" id="registerForm">
+                    <div class="auth-header">
+                        <div class="auth-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h2>Create Account</h2>
+                        <p>Join MindMatrix and start your digital transformation journey</p>
                     </div>
-                    <div class="error-message" id="passwordError">Password must be at least 8 characters</div>
-                </div>
 
-                <div class="form-options">
-                    <div class="checkbox-container">
-                        <input type="checkbox" id="rememberMe">
-                        <label for="rememberMe">Remember me</label>
-                    </div>
-                    <a href="#" class="forgot-link">Forgot Password?</a>
-                </div>
+                    <!-- Status Message -->
+                    <div class="status-message" id="registerStatus"></div>
 
-                <button type="submit" class="submit-btn" id="submitBtn">
-                    <span class="loading-spinner"></span>
-                    <span class="btn-text">Sign In</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
+                    <!-- Register Form -->
+                    <form id="registerFormFields">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="registerName" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="error-message" id="registerNameError">Please enter your full name</div>
+                        </div>
 
-                <div class="divider">
-                    <span>Or continue with</span>
-                </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            <div class="error-message" id="registerEmailError">Please enter a valid email address</div>
+                        </div>
 
-                <div class="social-login">
-                    <button type="button" class="social-btn" id="googleLogin">
-                        <i class="fab fa-google"></i>
-                        Google
-                    </button>
-                    <button type="button" class="social-btn" id="githubLogin">
-                        <i class="fab fa-github"></i>
-                        GitHub
-                    </button>
-                </div>
+                        <div class="form-group">
+                            <label for="registerPhone">Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="registerPhone" class="form-control" placeholder="Enter your phone number">
+                            </div>
+                        </div>
 
-                <div class="register-link">
-                    Don't have an account? <a href="#">Create account</a>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerPassword" class="form-control" placeholder="Create a password" required>
+                                <button type="button" class="password-toggle" id="registerPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength: weak</div>
+                            <div class="error-message" id="registerPasswordError">Password must be at least 8 characters with letters and numbers</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirm Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="registerConfirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="registerConfirmPasswordError">Passwords do not match</div>
+                        </div>
+
+                        <div class="checkbox-container" style="margin-bottom: 30px;">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <label for="acceptTerms">
+                                I agree to the <a href="#" style="color: var(--secondary);">Terms of Service</a> and <a href="#" style="color: var(--secondary);">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="registerSubmitBtn">
+                            <span class="loading-spinner"></span>
+                            <span class="btn-text">Create Account</span>
+                            <i class="fas fa-user-plus"></i>
+                        </button>
+
+                        <div class="divider">
+                            <span>Or sign up with</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="social-btn" id="googleRegister">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn" id="githubRegister">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </button>
+                        </div>
+
+                        <div class="switch-form">
+                            Already have an account? <a id="switchToLogin">Sign in here</a>
+                        </div>
+                    </form>
                 </div>
-            </form>
+            </div>
         </div>
     </section>
 
@@ -713,13 +921,13 @@
     <footer class="footer-premium">
         <div class="container">
             <div class="footer-logo">Mind<span>Matrix</span></div>
-            <p>Transforming businesses through innovative technology solutions</p>
+            <p>Secure authentication system for your digital transformation journey</p>
             
             <div class="copyright">
                 <p>&copy; 2026 MindMatrix Solution Pvt. Ltd. All Rights Reserved.</p>
                 <p style="margin-top: 10px;">
-                    <i class="fas fa-heart" style="color: var(--accent);"></i>
-                    Secure Login System
+                    <i class="fas fa-shield-alt" style="color: var(--accent);"></i>
+                    Secure & Encrypted Authentication
                 </p>
             </div>
         </div>
@@ -727,81 +935,171 @@
 
     <script>
         // DOM Elements
+        const authIndicator = document.getElementById('authIndicator');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
         const loginForm = document.getElementById('loginForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const btnText = submitBtn.querySelector('.btn-text');
-        const statusMessage = document.getElementById('statusMessage');
-        const passwordToggle = document.getElementById('passwordToggle');
-        const passwordInput = document.getElementById('password');
+        const registerForm = document.getElementById('registerForm');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
 
-        // Toggle Password Visibility
-        passwordToggle.addEventListener('click', () => {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            passwordToggle.innerHTML = type === 'password' 
-                ? '<i class="fas fa-eye"></i>' 
-                : '<i class="fas fa-eye-slash"></i>';
+        // Password strength calculation
+        const passwordInput = document.getElementById('registerPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        // Form toggle function
+        function showLoginForm() {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            authIndicator.style.transform = 'translateX(0)';
+            loginForm.style.transform = 'translateX(0)';
+            registerForm.style.transform = 'translateX(100%)';
+            document.getElementById('loginStatus').className = 'status-message';
+        }
+
+        function showRegisterForm() {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            authIndicator.style.transform = 'translateX(100%)';
+            loginForm.style.transform = 'translateX(-100%)';
+            registerForm.style.transform = 'translateX(0)';
+            document.getElementById('registerStatus').className = 'status-message';
+        }
+
+        // Initialize with login form
+        showLoginForm();
+
+        // Switch form links
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegisterForm();
         });
 
-        // Form Validation
-        function validateForm() {
-            let isValid = true;
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        // Password strength indicator
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 25;
+            if (password.length >= 12) strength += 10;
+            
+            // Contains lowercase
+            if (/[a-z]/.test(password)) strength += 15;
+            
+            // Contains uppercase
+            if (/[A-Z]/.test(password)) strength += 15;
+            
+            // Contains numbers
+            if (/[0-9]/.test(password)) strength += 15;
+            
+            // Contains special characters
+            if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+            
+            // Update strength bar
+            strengthBar.style.width = Math.min(strength, 100) + '%';
+            
+            // Update strength text and color
+            if (strength < 40) {
+                strengthBar.style.background = '#ef4444';
+                strengthText.textContent = 'Password strength: Weak';
+                strengthText.style.color = '#ef4444';
+            } else if (strength < 70) {
+                strengthBar.style.background = '#f59e0b';
+                strengthText.textContent = 'Password strength: Fair';
+                strengthText.style.color = '#f59e0b';
+            } else if (strength < 90) {
+                strengthBar.style.background = '#10b981';
+                strengthText.textContent = 'Password strength: Good';
+                strengthText.style.color = '#10b981';
+            } else {
+                strengthBar.style.background = '#10b981';
+                strengthText.textContent = 'Password strength: Strong';
+                strengthText.style.color = '#10b981';
+            }
+        });
+
+        // Toggle Password Visibility
+        function setupPasswordToggle(passwordId, toggleId) {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(passwordId);
+            
+            toggle.addEventListener('click', () => {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                toggle.innerHTML = type === 'password' 
+                    ? '<i class="fas fa-eye"></i>' 
+                    : '<i class="fas fa-eye-slash"></i>';
+            });
+        }
+
+        // Setup all password toggles
+        setupPasswordToggle('loginPassword', 'loginPasswordToggle');
+        setupPasswordToggle('registerPassword', 'registerPasswordToggle');
+        setupPasswordToggle('registerConfirmPassword', 'registerConfirmPasswordToggle');
+
+        // Login Form Validation and Submission
+        const loginFormFields = document.getElementById('loginFormFields');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        const loginBtnText = loginSubmitBtn.querySelector('.btn-text');
+        const loginStatus = document.getElementById('loginStatus');
+
+        loginFormFields.addEventListener('submit', async (e) => {
+            e.preventDefault();
             
             // Reset errors
-            document.querySelectorAll('.error-message').forEach(el => {
+            document.querySelectorAll('#loginFormFields .error-message').forEach(el => {
                 el.style.display = 'none';
                 el.previousElementSibling.querySelector('.form-control').classList.remove('error');
             });
             
+            // Get form values
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            let isValid = true;
+            
             // Validate email
-            const email = document.getElementById('email').value.trim();
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!email || !emailRegex.test(email)) {
-                document.getElementById('emailError').style.display = 'block';
-                document.getElementById('email').classList.add('error');
+                document.getElementById('loginEmailError').style.display = 'block';
+                document.getElementById('loginEmail').classList.add('error');
                 isValid = false;
             }
             
             // Validate password
-            const password = document.getElementById('password').value;
-            if (!password || password.length < 8) {
-                document.getElementById('passwordError').style.display = 'block';
-                document.getElementById('password').classList.add('error');
+            if (!password) {
+                document.getElementById('loginPasswordError').style.display = 'block';
+                document.getElementById('loginPassword').classList.add('error');
                 isValid = false;
             }
             
-            return isValid;
-        }
-
-        // Form Submission
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            if (!validateForm()) return;
+            if (!isValid) return;
             
             // Show loading state
-            submitBtn.classList.add('loading');
-            btnText.textContent = 'Authenticating...';
-            
-            // Get form data
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const rememberMe = document.getElementById('rememberMe').checked;
+            loginSubmitBtn.classList.add('loading');
+            loginBtnText.textContent = 'Authenticating...';
             
             // Simulate API call with delay
             setTimeout(() => {
                 // For demo purposes, accept any valid email and password
-                if (email && password.length >= 8) {
+                if (email && password) {
                     // Show success message
-                    statusMessage.textContent = 'Login successful! Redirecting...';
-                    statusMessage.className = 'status-message success';
+                    loginStatus.textContent = 'Login successful! Redirecting...';
+                    loginStatus.className = 'status-message success';
                     
                     // Reset form
-                    loginForm.reset();
+                    loginFormFields.reset();
                     
                     // Reset button
-                    submitBtn.classList.remove('loading');
-                    btnText.textContent = 'Sign In';
+                    loginSubmitBtn.classList.remove('loading');
+                    loginBtnText.textContent = 'Sign In';
                     
                     // Redirect after 2 seconds (simulated)
                     setTimeout(() => {
@@ -809,31 +1107,163 @@
                     }, 2000);
                 } else {
                     // Show error message
-                    statusMessage.textContent = 'Invalid credentials. Please try again.';
-                    statusMessage.className = 'status-message error';
+                    loginStatus.textContent = 'Invalid credentials. Please try again.';
+                    loginStatus.className = 'status-message error';
                     
                     // Reset button
-                    submitBtn.classList.remove('loading');
-                    btnText.textContent = 'Sign In';
+                    loginSubmitBtn.classList.remove('loading');
+                    loginBtnText.textContent = 'Sign In';
                     
                     // Clear error after 5 seconds
                     setTimeout(() => {
-                        statusMessage.className = 'status-message';
+                        loginStatus.className = 'status-message';
                     }, 5000);
                 }
             }, 1500);
         });
 
+        // Register Form Validation and Submission
+        const registerFormFields = document.getElementById('registerFormFields');
+        const registerSubmitBtn = document.getElementById('registerSubmitBtn');
+        const registerBtnText = registerSubmitBtn.querySelector('.btn-text');
+        const registerStatus = document.getElementById('registerStatus');
+
+        registerFormFields.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('#registerFormFields .error-message').forEach(el => {
+                el.style.display = 'none';
+                el.previousElementSibling.querySelector('.form-control').classList.remove('error');
+            });
+            
+            // Get form values
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const acceptTerms = document.getElementById('acceptTerms').checked;
+            
+            let isValid = true;
+            
+            // Validate name
+            if (!name) {
+                document.getElementById('registerNameError').style.display = 'block';
+                document.getElementById('registerName').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('registerEmailError').style.display = 'block';
+                document.getElementById('registerEmail').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password
+            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
+            if (!password || !passwordRegex.test(password)) {
+                document.getElementById('registerPasswordError').style.display = 'block';
+                document.getElementById('registerPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (password !== confirmPassword) {
+                document.getElementById('registerConfirmPasswordError').style.display = 'block';
+                document.getElementById('registerConfirmPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate terms
+            if (!acceptTerms) {
+                registerStatus.textContent = 'Please accept the Terms of Service and Privacy Policy';
+                registerStatus.className = 'status-message error';
+                registerStatus.style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            registerSubmitBtn.classList.add('loading');
+            registerBtnText.textContent = 'Creating Account...';
+            
+            // Simulate API call with delay
+            setTimeout(() => {
+                // For demo purposes, accept all valid registrations
+                if (email && password) {
+                    // Show success message
+                    registerStatus.textContent = 'Account created successfully! Welcome to MindMatrix.';
+                    registerStatus.className = 'status-message success';
+                    
+                    // Reset form
+                    registerFormFields.reset();
+                    strengthBar.style.width = '0%';
+                    strengthText.textContent = 'Password strength: weak';
+                    strengthText.style.color = '#64748b';
+                    
+                    // Reset button
+                    registerSubmitBtn.classList.remove('loading');
+                    registerBtnText.textContent = 'Create Account';
+                    
+                    // Auto-switch to login after 3 seconds
+                    setTimeout(() => {
+                        showLoginForm();
+                        // Auto-fill login email
+                        document.getElementById('loginEmail').value = email;
+                        loginStatus.textContent = 'Registration successful! Please sign in.';
+                        loginStatus.className = 'status-message success';
+                        loginStatus.style.display = 'block';
+                    }, 3000);
+                } else {
+                    // Show error message
+                    registerStatus.textContent = 'Registration failed. Please try again.';
+                    registerStatus.className = 'status-message error';
+                    
+                    // Reset button
+                    registerSubmitBtn.classList.remove('loading');
+                    registerBtnText.textContent = 'Create Account';
+                    
+                    // Clear error after 5 seconds
+                    setTimeout(() => {
+                        registerStatus.className = 'status-message';
+                    }, 5000);
+                }
+            }, 1500);
+        });
+
+        // Forgot Password
+        document.getElementById('forgotPassword').addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            if (!email) {
+                loginStatus.textContent = 'Please enter your email address first';
+                loginStatus.className = 'status-message error';
+                loginStatus.style.display = 'block';
+                return;
+            }
+            
+            loginStatus.textContent = `Password reset instructions sent to ${email}`;
+            loginStatus.className = 'status-message success';
+            loginStatus.style.display = 'block';
+            
+            setTimeout(() => {
+                loginStatus.className = 'status-message';
+            }, 5000);
+        });
+
         // Social Login Buttons
         document.getElementById('googleLogin').addEventListener('click', () => {
-            statusMessage.textContent = 'Redirecting to Google authentication...';
-            statusMessage.className = 'status-message';
-            statusMessage.style.display = 'block';
+            loginStatus.textContent = 'Redirecting to Google authentication...';
+            loginStatus.className = 'status-message';
+            loginStatus.style.display = 'block';
             
-            // Simulate social login
             setTimeout(() => {
-                statusMessage.textContent = 'Google authentication successful!';
-                statusMessage.className = 'status-message success';
+                loginStatus.textContent = 'Google authentication successful!';
+                loginStatus.className = 'status-message success';
                 
                 setTimeout(() => {
                     window.location.href = 'index.html';
@@ -842,14 +1272,13 @@
         });
 
         document.getElementById('githubLogin').addEventListener('click', () => {
-            statusMessage.textContent = 'Redirecting to GitHub authentication...';
-            statusMessage.className = 'status-message';
-            statusMessage.style.display = 'block';
+            loginStatus.textContent = 'Redirecting to GitHub authentication...';
+            loginStatus.className = 'status-message';
+            loginStatus.style.display = 'block';
             
-            // Simulate social login
             setTimeout(() => {
-                statusMessage.textContent = 'GitHub authentication successful!';
-                statusMessage.className = 'status-message success';
+                loginStatus.textContent = 'GitHub authentication successful!';
+                loginStatus.className = 'status-message success';
                 
                 setTimeout(() => {
                     window.location.href = 'index.html';
@@ -857,25 +1286,35 @@
             }, 2000);
         });
 
-        // Forgot Password
-        document.querySelector('.forgot-link').addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value.trim();
-            if (!email) {
-                statusMessage.textContent = 'Please enter your email address first';
-                statusMessage.className = 'status-message error';
-                statusMessage.style.display = 'block';
-                return;
-            }
-            
-            statusMessage.textContent = `Password reset instructions sent to ${email}`;
-            statusMessage.className = 'status-message success';
-            statusMessage.style.display = 'block';
+        // Social Register Buttons
+        document.getElementById('googleRegister').addEventListener('click', () => {
+            registerStatus.textContent = 'Redirecting to Google registration...';
+            registerStatus.className = 'status-message';
+            registerStatus.style.display = 'block';
             
             setTimeout(() => {
-                statusMessage.className = 'status-message';
-            }, 5000);
+                registerStatus.textContent = 'Registration with Google successful!';
+                registerStatus.className = 'status-message success';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 2000);
+        });
+
+        document.getElementById('githubRegister').addEventListener('click', () => {
+            registerStatus.textContent = 'Redirecting to GitHub registration...';
+            registerStatus.className = 'status-message';
+            registerStatus.style.display = 'block';
+            
+            setTimeout(() => {
+                registerStatus.textContent = 'Registration with GitHub successful!';
+                registerStatus.className = 'status-message success';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 2000);
         });
 
         // Input focus effects
